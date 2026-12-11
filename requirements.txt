@@ -1,0 +1,6 @@
+# according to the tutorial 
+yfinance
+dash
+plotly
+pytest
+ruff
