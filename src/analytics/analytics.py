@@ -1,4 +1,5 @@
 import math
+from statistics import correlation, stdev
 
 
 def index_by_date(prices):
@@ -101,3 +102,55 @@ def calculate_relative_performance(
     """Calculate relative performance in percentage points."""
 
     return instrument_return - benchmark_return
+
+
+def calculate_annualized_volatility(prices):
+    """Calculate annualized volatility in percentage."""
+
+    returns = calculate_daily_returns(prices)
+
+    if len(returns) < 2:
+        raise ValueError("At least three prices are required")
+
+    daily_volatility = stdev(returns)
+
+    return daily_volatility * math.sqrt(252)
+
+
+def calculate_max_drawdown(prices):
+    """Calculate maximum drawdown as a positive percentage."""
+
+    closes = validate_prices(prices)
+
+    peak = closes[0]
+    max_drawdown = 0.0
+
+    for close in closes:
+        peak = max(peak, close)
+
+        drawdown = (1 - close / peak) * 100
+
+        max_drawdown = max(max_drawdown, drawdown)
+
+    return max_drawdown
+
+
+def calculate_correlation(prices_a, prices_b):
+    """Calculate Pearson correlation between aligned returns."""
+
+    dates_a = [row["date"] for row in prices_a]
+    dates_b = [row["date"] for row in prices_b]
+
+    if dates_a != dates_b:
+        raise ValueError("Financial series must be aligned")
+
+    returns_a = calculate_daily_returns(prices_a)
+    returns_b = calculate_daily_returns(prices_b)
+
+    if len(returns_a) < 2:
+        raise ValueError("At least three prices are required")
+
+    if len(set(returns_a)) < 2 or len(set(returns_b)) < 2:
+        raise ValueError("Correlation requires non-constant returns")
+
+    return correlation(returns_a, returns_b)
