@@ -90,3 +90,109 @@ the financial performance of two stocks against a common benchmark.
 
 The project is currently in the specification phase.
 
+
+
+\## Installation
+
+
+
+Python 3.12 is required.
+
+
+
+\### Windows PowerShell
+
+
+
+```powershell
+
+python -m venv .venv
+
+.\\.venv\\Scripts\\Activate.ps1
+
+python -m pip install -r requirements.txt
+
+```
+
+
+
+\### Linux
+
+
+
+```bash
+
+python3 -m venv .venv
+
+source .venv/bin/activate
+
+python -m pip install -r requirements.txt
+
+```
+
+
+
+\## Environment verification
+
+
+
+```bash
+
+bash scripts/run.sh --check
+
+```
+
+
+
+\## Quality checks
+
+
+
+```bash
+
+python -m pytest -q
+
+python -m ruff check .
+
+python -m ruff format --check .
+
+```
+
+
+
+\## Application execution
+
+
+
+Once the dashboard is implemented:
+
+
+
+```bash
+
+python -m src.app.dashboard
+
+```
+
+
+
+On Linux, the application can also be started using:
+
+
+
+```bash
+
+bash scripts/run.sh
+
+```
+
+
+
+\## Data contract
+
+
+
+The common financial data format is described in
+
+\[DATA\_CONTRACT.md](docs/DATA\_CONTRACT.md).
+
