@@ -53,3 +53,5 @@ jobs:
 
       - name: Run unit tests
         run: python -m pytest -q
+      - name: Test semantic versioning
+        run: bash scripts/test_next_version.sh
