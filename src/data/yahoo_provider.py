@@ -1,5 +1,7 @@
 import yfinance as yf
 
+from src.data.normalization import normalize_history
+
 YAHOO_SYMBOLS = {
     "THALES": "HO.PA",
     "LVMH": "MC.PA",
@@ -36,3 +38,19 @@ def fetch_yahoo_history(
         raise ValueError(f"Missing closing prices for {ticker}")
 
     return history
+
+
+def fetch_yahoo_prices(
+    ticker,
+    period=DEFAULT_PERIOD,
+    interval=DEFAULT_INTERVAL,
+):
+    """Return normalized historical market observations."""
+
+    history = fetch_yahoo_history(
+        ticker,
+        period=period,
+        interval=interval,
+    )
+
+    return normalize_history(history, ticker)

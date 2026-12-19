@@ -104,11 +104,24 @@ to illustrate the expected data format.
 
 \### Data provider - Tom
 
+The expected result for each observation is a dictionary
 
+```python
+{
+    "date": "2026-01-05",
+    "ticker": "HO.PA",
+    "close": 250.0,
+}
+```
 
-Acquire, normalize and validate market data.
+And each asset must be represented by a list of dictionaries
 
-
+```python
+[
+    {"date": "2026-01-05", "ticker": "HO.PA", "close": 250.0},
+    {"date": "2026-01-06", "ticker": "HO.PA", "close": 255.0},
+]
+```
 
 \### Financial analytics - Ines
 
@@ -138,3 +151,22 @@ No external Yahoo Finance connection is required
 
 during automated testing.
 
+\## 8. Yahoo Finance implementation
+
+- Historical period: 1 year.
+- Observation frequency: daily.
+- Stock closing prices: adjusted when requested.
+- CAC 40: closing index level.
+- Dates: exchange-local observation dates.
+
+Missing, non-finite and non-positive prices are excluded.
+
+For duplicate dates, the last valid observation encountered
+is retained.
+
+The sample prices in data/sample/prices.csv are fictional
+and must not be presented as live market data.
+
+The difference between adjusted stock returns and price
+index returns must be considered when interpreting
+relative performance.
