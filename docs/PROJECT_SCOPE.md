@@ -258,23 +258,29 @@ GitHub Actions workflows will be stored in .github/workflows/.
 
 | Project scope and specifications | Ines | Tom |
 
+| Project foundations | Ines | Tom |
+
 | Yahoo Finance data acquisition and normalization | Tom | Lucille |
 
 | Financial analytics | Ines | Lucille |
+
+| Financial risk indicators | Ines | Lucille |
 
 | Dash dashboard | Lucille | Ines |
 
 | Automated unit tests | Ines | Tom |
 
-| Continuous integration and versioning | Tom | Ines |
+| Continuous integration | Tom | Ines |
+
+| Semantic versioning | Lucille | Ines |
 
 | Final documentation | Lucille | Tom |
 
-| Final validation | All members | All members |
+| Final validation | All members | Cross-review |
 
 
 
-Task assignments are subject to team confirmation.
+The final documentation task consists of reviewing and completing the existing README.
 
 
 
@@ -446,21 +452,51 @@ execution procedures for Windows and Linux.
 
 
 
-The backlog will be maintained through GitHub Issues.
+| Issue | Task | Developer | Reviewer |
+
+|-------|------|-----------|----------|
+
+| #1 | Define MarketPulse project scope | Ines | Tom |
+
+| #3 | Configure project foundations | Ines | Tom |
+
+| #4 | Implement Yahoo Finance data acquisition | Tom | Lucille |
+
+| #5 | Normalize and validate market data | Tom | Lucille |
+
+| #6 | Align three financial series | Ines | Lucille |
+
+| #7 | Implement financial performance indicators | Ines | Lucille |
+
+| #8 | Implement additional risk indicators | Ines | Lucille |
+
+| #9 | Build interactive Dash dashboard | Lucille | Ines |
+
+| #10 | Implement automated unit tests | Ines | Tom |
+
+| #11 | Configure Ruff and GitHub Actions | Tom | Ines |
+
+| #12 | Implement semantic versioning | Lucille | Ines |
+
+| #13 | Complete project documentation | Lucille | Tom |
+
+| #14 | Validate project from a clean clone | Ines and team | Tom |
 
 
 
-\- Issue #1: Define MarketPulse project scope
+Issue #8 contains optional financial indicators.
 
 
 
-Link: https://github.com/TowDnad/Projet\_Linux\_TIL/issues
+GitHub backlog:
+
+https://github.com/TowDnad/Projet\_Linux\_TIL/issues
 
 
 
-Each additional Issue will define an objective, acceptance
+Each issue defines an objective, acceptance criteria,
 
-criteria, a developer and a reviewer.
+dependencies, a developer and a reviewer.
 
 
 
