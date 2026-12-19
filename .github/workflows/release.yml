@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    name: release
+    needs: quality
+
+    if: github.ref == 'refs/heads/main'
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    concurrency:
+      group: marketpulse-release
+      cancel-in-progress: false
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Calculate and create version tag
+        run: |
+          git fetch origin refs/heads/main:refs/remotes/origin/main --tags
+
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            echo "Main changed during execution. Release skipped."
+            exit 0
+          fi
+
+          next=$(bash scripts/next_version.sh)
+
+          if [ -z "$next" ]; then
+            echo "No release required."
+            exit 0
+          fi
+
+          if git show-ref --verify --quiet "refs/tags/$next"; then
+            echo "Version tag already exists."
+            exit 1
+          fi
+
+          git config user.name "github-actions[bot]"
+
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git tag -a "$next" -m "MarketPulse release $next"
+
+          git push origin "refs/tags/$next"
